@@ -1,23 +1,26 @@
 Welcome to the GenomeAnalysis_Alma wiki!
 
-Genome assembly of PacBio reads.  
-Canu
-Inputs PacBio reads, preprocesses them, outputs assembled genome
-Assembly quality assessment.  
-Quast/MUMmerplot?
-Input assembled DNA genome
-Structural and functional annotation. 
-Prokka
-Assembled DNA genome
-Synteny comparison with a closely related genome  
-Assembled DNA genome from multiple species
-BWA
-Reads preprocessing on RNA: trimming + quality check (before and after) 
-FastQC for quality check, Trimmomatic for trimming
-Input raw Illumina RNA reads,
-Outputs trimmed RNA reads
+Genome assembly of PacBio reads:  
+* I will use the software Canu for the DNA assembly.
+* Inputs are the unprocessed PacBio DNA long-reads, the software preprocesses them, assembles the genome and outputs an assembled DNA genome.
+
+Assembly quality assessment: 
+* For this step I will use Quast or MUMmerplot.
+* Input is the assembled DNA genome, and it outputs measures of quality to check that the assembly is okay to use for further analysis.
+
+Structural and functional annotation:
+* The Prokka software will be used.
+* The annotation inputs the assembled and quality checked assembled DNA genome, and outputs an annotated genome.
+
+Synteny comparison with a closely related genome:
+* Inputs the assembled and annotated DNA genome from multiple species for comparison, and outputs some measures of how the gene segments have moved/how similar the species are by looking at the synteny.
+* The BWA software will be used
+
+Reads preprocessing on RNA: trimming + quality check (before and after):
+* The software FastQC will be used for for quality checks, and Trimmomatic for trimming
+* Inputs raw Illumina RNA reads and outputs trimmed, quality checked RNA reads
+
 Mapping and counting RNA-seq reads, and analyzing differential expression 
-Input Assembled DNA genome, trimmed RNA reads
-(BWA for mapping,) Htseq for counting, mapping, Deseq2 for differential expression
-Input diff expression: output from mapping+counting
-Output: Assembled genome with differential expression data
+* Inputs the assembled & annotated DNA genome as well as the trimmed RNA reads, and outputs measures of differential expression
+* Software Htseq will be used for counting and mapping, and the Deseq2 will be used for differential expression analysis
+
