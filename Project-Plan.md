@@ -1,5 +1,7 @@
 Welcome to the GenomeAnalysis_Alma wiki!
 
+### General workflow outline
+
 Genome assembly of PacBio reads:  
 * I will use the software Canu for the DNA assembly.
 * Inputs are the unprocessed PacBio DNA long-reads, the software preprocesses them, assembles the genome and outputs an assembled DNA genome.
@@ -24,5 +26,8 @@ Mapping and counting RNA-seq reads, and analyzing differential expression
 * Inputs the assembled & annotated DNA genome as well as the trimmed RNA reads, and outputs measures of differential expression
 * Software Htseq will be used for counting and mapping, and the Deseq2 will be used for differential expression analysis
 
-[[/images/FigProjPlanSchema.pdf]]
+For a visualized schema of this, see Images folder.
 
+### Data management
+
+Aim/project goals/reseach questions?
