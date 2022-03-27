@@ -24,5 +24,5 @@ Mapping and counting RNA-seq reads, and analyzing differential expression
 * Inputs the assembled & annotated DNA genome as well as the trimmed RNA reads, and outputs measures of differential expression
 * Software Htseq will be used for counting and mapping, and the Deseq2 will be used for differential expression analysis
 
-[FigProjPlanSchema.pdf](https://github.com/AndraAlma/GenomeAnalysis_Alma/files/8357614/FigProjPlanSchema.pdf)
+[[/images/FigProjPlanSchema.pdf]]
 
