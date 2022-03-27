@@ -5,6 +5,7 @@ Welcome to the GenomeAnalysis_Alma wiki!
 Genome assembly of PacBio reads:  
 * I will use the software Canu for the DNA assembly.
 * Inputs are the unprocessed PacBio DNA long-reads, the software preprocesses them, assembles the genome and outputs an assembled DNA genome.
+* Here, the long reads are preprocessed, and the genome is then assembled de novo based on the contigs available. 
 
 Assembly quality assessment: 
 * For this step I will use Quast or MUMmerplot.
@@ -13,21 +14,26 @@ Assembly quality assessment:
 Structural and functional annotation:
 * The Prokka software will be used.
 * The annotation inputs the assembled and quality checked assembled DNA genome, and outputs an annotated genome.
+* Here, the different parts of the genome gets labeled to connect the biological function to the structure of the genome.
 
 Synteny comparison with a closely related genome:
-* Inputs the assembled and annotated DNA genome from multiple species for comparison, and outputs some measures of how the gene segments have moved/how similar the species are by looking at the synteny.
+* Inputs the assembled and annotated DNA genome from multiple species for comparison, and outputs some measures of how the gene segments have moved/how similar the species are by looking at the synteny of the recently assembled genome compared to a closely related species.
 * The BWA software will be used
 
 Reads preprocessing on RNA: trimming + quality check (before and after):
 * The software FastQC will be used for for quality checks, and Trimmomatic for trimming
 * Inputs raw Illumina RNA reads and outputs trimmed, quality checked RNA reads
+* Here, the RNA illumina reads are trimmed to remove the adapters, as well as a quality check to confirm the quality is better after trimming, and that the data is ready to be used in the next step.
 
 Mapping and counting RNA-seq reads, and analyzing differential expression 
 * Inputs the assembled & annotated DNA genome as well as the trimmed RNA reads, and outputs measures of differential expression
 * Software Htseq will be used for counting and mapping, and the Deseq2 will be used for differential expression analysis
 
-For a visualized schema of this, see Images folder.
+See the following figure for a visualized schema of the workflow order:
+![Fig_ProjPlan_schema](https://user-images.githubusercontent.com/95489040/160285309-a5923c45-66cb-435a-bcb0-4572ca9233aa.png)
+
 
 ### Data management
+All data will be stored in this GitHub repository, both figures, data files and code used, with the exception of the original raw data files that are stored on Uppmax. This is to ensure that everything is easy to find and to use the version control feature to not lose older versions due to bad file naming. The data, code and other files such as figures and instructions will be kept in separate folders. All of the file names needs to be easily readable, with a descriptive title, no blank spaces etc.
 
-Aim/project goals/reseach questions?
+### Aim/project goals/reseach questions?
