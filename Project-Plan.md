@@ -37,3 +37,4 @@ See the following figure for a visualized schema of the workflow order:
 All data will be stored in this GitHub repository, both figures, data files and code used, with the exception of the original raw data files that are stored on Uppmax. This is to ensure that everything is easy to find and to use the version control feature to not lose older versions due to bad file naming. The data, code and other files such as figures and instructions will be kept in separate folders. All of the file names needs to be easily readable, with a descriptive title, no blank spaces etc.
 
 ### Aim/project goals/reseach questions?
+This project is based on the study Multi-omics Reveals the Lifestyle of the Acidophilic, MineralOxidizing Model Species Leptospirillum ferriphilum. The aim is to assemble and annotate the complete genome of Leptospirillum ferriphilum as well as compare the differential expression of continuous vs. batch cultures.
