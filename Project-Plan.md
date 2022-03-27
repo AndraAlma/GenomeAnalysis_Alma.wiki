@@ -36,5 +36,10 @@ See the following figure for a visualized schema of the workflow order:
 ### Data management
 All data will be stored in this GitHub repository, both figures, data files and code used, with the exception of the original raw data files that are stored on Uppmax. This is to ensure that everything is easy to find and to use the version control feature to not lose older versions due to bad file naming. The data, code and other files such as figures and instructions will be kept in separate folders. All of the file names needs to be easily readable, with a descriptive title, no blank spaces etc.
 
+### Time management
+The most important step in this process is to assemble the DNA genome, as the estimated time for this step will be 11.5 hours. It will be crucial to complete this step early on. 
+RNA time???? how many files?
+The second possible time bottleneck will be the alignment of RNA reads on the DNA genome as well as differential expression. It is therefore important to start these as soon as the DNA and RNA are individually processed. 
+
 ### Aim/project goals/reseach questions?
 This project is based on the study Multi-omics Reveals the Lifestyle of the Acidophilic, MineralOxidizing Model Species Leptospirillum ferriphilum. The aim is to assemble and annotate the complete genome of Leptospirillum ferriphilum as well as compare the differential expression of continuous vs. batch cultures.
