@@ -38,8 +38,9 @@ All data will be stored in this GitHub repository, both figures, data files and 
 
 ### Time management
 The most important step in this process is to assemble the DNA genome, as the estimated time for this step will be 11.5 hours. It will be crucial to complete this step early on. 
-RNA time???? how many files?
+As for the RNA reads, these are already trimmed, so running a couple to see the process won't be too time consuming, and could be done while the DNA is processing.
 The second possible time bottleneck will be the alignment of RNA reads on the DNA genome as well as differential expression. It is therefore important to start these as soon as the DNA and RNA are individually processed. 
 
-### Aim/project goals/reseach questions?
+
+### Aim & Project Goals
 This project is based on the study Multi-omics Reveals the Lifestyle of the Acidophilic, MineralOxidizing Model Species Leptospirillum ferriphilum. The aim is to assemble and annotate the complete genome of Leptospirillum ferriphilum as well as compare the differential expression of continuous vs. batch cultures.
