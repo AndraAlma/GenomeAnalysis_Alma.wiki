@@ -30,7 +30,8 @@ Mapping and counting RNA-seq reads, and analyzing differential expression
 * Software Htseq will be used for counting and mapping, and the Deseq2 will be used for differential expression analysis
 
 See the following figure for a visualized schema of the workflow order:
-![Fig_ProjPlan_schema](https://user-images.githubusercontent.com/95489040/160285309-a5923c45-66cb-435a-bcb0-4572ca9233aa.png)
+![Fig_ProjPlan_schema](https://user-images.githubusercontent.com/95489040/160568900-5ccda9b9-2380-4428-9623-c885702bddec.png)
+
 
 
 ### Data management
