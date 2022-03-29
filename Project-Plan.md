@@ -18,7 +18,7 @@ Structural and functional annotation:
 
 Synteny comparison with a closely related genome:
 * Inputs the assembled and annotated DNA genome from multiple species for comparison, and outputs some measures of how the gene segments have moved/how similar the species are by looking at the synteny of the recently assembled genome compared to a closely related species.
-* The BWA software will be used
+* The BLAST software will be used
 
 Reads preprocessing on RNA: trimming + quality check (before and after):
 * The software FastQC will be used for for quality checks, and Trimmomatic for trimming
@@ -27,7 +27,7 @@ Reads preprocessing on RNA: trimming + quality check (before and after):
 
 Mapping and counting RNA-seq reads, and analyzing differential expression 
 * Inputs the assembled & annotated DNA genome as well as the trimmed RNA reads, and outputs measures of differential expression
-* Software Htseq will be used for counting and mapping, and the Deseq2 will be used for differential expression analysis
+* Software BWA will be used for mapping, Htseq will be used for counting RNA reads, and the Deseq2 will be used for differential expression analysis
 
 See the following figure for a visualized schema of the workflow order:
 ![Fig_ProjPlan_schema](https://user-images.githubusercontent.com/95489040/160569865-c06284bd-5fe8-49b4-a26c-f7464f5fd713.png)
