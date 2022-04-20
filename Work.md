@@ -1,7 +1,7 @@
 Welcome to the GenomeAnalysis_Alma wiki!
 
 ### Assembly:
-Method
+## Method
 The assembly of PacBio reads was done with Canu which corrects, trims (preprocesses) and assembles the reads. The version used was 2.0 to avoid having to run 4 cores. The runfile for this can be found [here.](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/DNA_Assembly/run_assembly.sh) Here is is specified that the genome length is around 2.4mb and that the reads are from PacBio.
 
 Evaluation
