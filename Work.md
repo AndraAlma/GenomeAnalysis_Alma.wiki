@@ -13,6 +13,12 @@ The annotation was run with Prokka. It used Prodigal to annotate the genome.
 ### Evaluation
 From the .txt output file we see that Prokka has annotated 2653 CDS. In the original article 2541 genes were found, so as this value is relatively close it seems reasonable and the analysis will be carried on with this annotation.
 
+## Synteny Comparison
+### Method
+For the synteny comparison, Our assembled genome was compared to a reference genome of a closely related species using blast. This result was then input to Artemis ACT for a visualization. 
+### Evaluation
+As seen in the figure below, there are several big blocks of genes that appear to be moved half way across the genome. This is most likely due to the circularity of the genome, just as for the MUMmerplot.
+![Synteny plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Comparison/act.png)
 ## Differential Expression Analysis
 ### Method
 The differential expression analysis was run with HTSeq and DESeq2.
