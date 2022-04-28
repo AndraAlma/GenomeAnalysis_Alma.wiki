@@ -9,6 +9,13 @@ The outputs of the assembly was a .contigs.fasta file with the assembled genome.
 
 ## Annotation
 ### Method
-The annotation was run with Prokka. It used Prodigal and Aragorn to annotate the genome. 
+The annotation was run with Prokka. It used Prodigal to annotate the genome. 
 ### Evaluation
 From the .txt output file we see that Prokka has annotated 2653 CDS. In the original article 2541 genes were found, so as this value is relatively close it seems reasonable and the analysis will be carried on with this annotation.
+
+## Differential Expression Analysis
+### Method
+The differential expression analysis was run with HTSeq and DESeq2.
+
+### Evaluation
+![MA Plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Figure_Diff_Ex.png)
