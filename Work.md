@@ -5,7 +5,6 @@ Welcome to the GenomeAnalysis_Alma wiki!
 The assembly of PacBio reads was done with Canu which corrects, trims (preprocesses) and assembles the reads. The version used was 2.0 to avoid having to run 4 cores. The runfile for this can be found [here.](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/DNA_Assembly/run_assembly.sh) Here is is specified that the genome length is around 2.4 Mbp, which can be seen in Table 1 of the reference article, and that the reads are generated with PacBio. Additionally, the options -p and -d were used to specify the prefix of assembly files and specify the directory to put these in.
 Assembly quality check was carried out with MUMmer as per [this](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/DNA_Assembly/run_assemblyQC.sh) run file. MUMmer aligns the assembled genome to a chosen reference, and then MUMmerplot visualizes this to see how the found contigs line up to the reference. Ideally this will reveal one straight line, indicating one contig perfectly lined up with the reference genome. The quality assessment was run with options -mum, to compute matches that are unique in both reference and query sequences, -b to compute both forward and reverse matches.
 
-
 ### Evaluation
 The outputs of the assembly was a .contigs.fasta file with the assembled genome. From the .report file it was seen that Canu found 2 contigs, of size 2600663 and 50869. As seen in the plot below the assembly lines up with the reference quite well. The reason it is split into two lines is due to the circularity of the prokaryotic organism, where the reference genome and the assembled genome simply starts at different points on the genome, and therefore one line ends at the same position as the next line starts.![Assembly MUMmer](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/DNA_Assembly/DNAQA.png)
 
@@ -21,9 +20,23 @@ For the synteny comparison, our assembled genome was compared to a reference gen
 ### Evaluation
 From the blast output we see that out genome has 99% identity with the reference genome (Identities = 1448812/1448971 (99%)). When the reference and our genome are input to ACT, as seen in the figure below, there are several big blocks of genes that appear to be moved half way across the genome. This is most likely due to the circularity of the genome, just as for the MUMmerplot. Otherwise, the genes seem to be lines up very well with the reference genome, apart from a few genes.
 ![Synteny plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Comparison/act.png)
+
 ## Differential Expression Analysis
 ### Method
 The differential expression analysis was run with HTSeq and DESeq2.
 
 ### Evaluation
 ![MA Plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Figure_Diff_Ex.png)
+
+## RNA Preprocessing
+### Method
+The RNA reads for transcriptomic analysis was obtained by paired-end Illumina sequencing. The trimming of adapters was carried out using Trimmomatic. The options used were -PE, for paired-end reads, -phred33 for the quality scoring, -basein for the input files and -baseout for the output file naming and location. Additionally the ILLUMINACLIP parameter was used to specify that it is Illumina adapters we want to trim away. LEADING, TRAILING, SLIDINGWINDOW, MINLEN and MAXINFO was set as follows, which is the same parameters used in the reference article:
+LEADING:20
+TRAILING:20
+SLIDINGWINDOW:1:3
+MINLEN:40
+MAXINFO:40:0.5
+The quality check for the RNA reads was carried out using FastQC, and this was done both before and after the trimming of the reads. FastQC checks many quality values and basic statistics. The options used were -o to specify directory of output files, --noextract to not extract the zip files (for storage saving) and -f fastq to specify fastq/illumine format input. In addition to this, MultiQC was used on the output files from FastQC to create a quick overview of all files at once. 
+
+### Evaluation
+Trimmomatic outputs four files for each read,  paired and unpaired forward reads, as well as paired and unpaired reverse reads. 
