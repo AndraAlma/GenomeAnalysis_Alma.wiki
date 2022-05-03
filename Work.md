@@ -16,11 +16,13 @@ The outputs of the assembly was a .contigs.fasta file with the assembled genome.
 The annotation was run with Prokka. The program uses Prodigal to find any ORFs and searching for protein homologs to annotate the assembly. The option -prefix was used to name the outfiles. 
 ### Evaluation
 The main outputs of this is the .txt file with a summary, and a .gff file specifying all of the actual features found during annotation. From the .txt output file we see that Prokka has annotated 2653 CDS..In the original article 2541 genes were found, so as this value is relatively close it seems reasonable and the analysis will be carried on with this annotation. Using grep and wc in the command line, it was found that there were 1388 hypothetical proteins out of these. This can explain the difference from the article’s findings. 
+
 Running time: Prokka: <5min
 
 ## Synteny Comparison
 ### Method
 For the synteny comparison, our assembled genome was compared to a reference genome of a closely related species using blastn, for nucleotide comparison. The option -outfmt 6 was used to get a tabular output. The closely related species in this case is the reference genome of Leptospirillum Ferriphilum. This result was then input to Artemis ACT for a visualization using an interactive session. 
+
 Running time: Blast: 5min
 
 ### Evaluation
@@ -36,6 +38,7 @@ SLIDINGWINDOW:1:3
 MINLEN:40
 MAXINFO:40:0.5
 The quality check for the RNA reads was carried out using FastQC, and this was done both before and after the trimming of the reads. FastQC checks many quality values and basic statistics. The options used were -o to specify directory of output files, --noextract to not extract the zip files (for storage saving) and -f fastq to specify fastq/illumine format input. In addition to this, MultiQC was used on the output files from FastQC to create a quick overview of all files at once. 
+
 Running time: FastQC pre-trim: 40min, Trimmomatic: 1h10min, FastQC post-trim: 40min
 
 ### Evaluation
@@ -45,6 +48,8 @@ Trimmomatic outputs four files for each read,  paired and unpaired forward reads
 ### Method
 To map the RNA reads to the assembled genome, BWA was used. It maps the sequences to the reference. Firstly, bwa index was used to index the assembled genome, then the bwa mem algorithm was applied to each of the paired RNA reads to align them to the reference. This was then piped to samtools sort, to sort the alignments and output to .bam files for storage saving. 
 Before running HTSeq, the sorted bam files were indexed. They were then input to HTSeq count. This was run with the options -f bam, for the input files being in BAM format, -r pos for the input being sorted by position, -t CDS as we are searching for coding sequences, -i locus_tag to identify the counted genes, and -s no to consider reads to be overlapping with feature no matter which strand it is mapped to. The inputs to this was all the indexed, sorted BAM files as well as the gff file from the Prokka annotation. DESeq2 was then run on this count file though an R script.
+
+Running time: BWA: 2h30min, HTSeq: 5h
 
 ### Evaluation
 ![MA Plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Figure_Diff_Ex.png)
