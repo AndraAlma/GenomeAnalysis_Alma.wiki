@@ -40,3 +40,8 @@ The quality check for the RNA reads was carried out using FastQC, and this was d
 
 ### Evaluation
 Trimmomatic outputs four files for each read,  paired and unpaired forward reads, as well as paired and unpaired reverse reads. 
+
+## Differential Expression Analysis
+### Method
+To map the RNA reads to the assembled genome, BWA was used. It maps the sequences to the reference. Firstly, bwa index was used to index the assembled genome, then the bwa mem algorithm was applied to each of the paired RNA reads to align them to the reference. This was then piped to samtools sort, to sort the alignments and output to .bam files for storage saving. 
+Before running HTSeq, the sorted bam files were indexed. They were then input to HTSeq count. This was run with the options -f bam, for the input files being in BAM format, -r pos for the input being sorted by position, -t CDS as we are searching for coding sequences, -i locus_tag to identify the counted genes, and -s no to consider reads to be overlapping with feature no matter which strand it is mapped to. The inputs to this was all the indexed, sorted BAM files as well as the gff file from the Prokka annotation. DESeq2 was then run on this count file though an R script.
