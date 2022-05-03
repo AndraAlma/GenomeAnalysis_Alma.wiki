@@ -9,7 +9,7 @@ Running time: Canu: 2h40min, MUMmer: <1min
 
 ### Evaluation
 The outputs of the assembly was a .contigs.fasta file with the assembled genome. From the .report file it was seen that Canu found 2 contigs, of size 2600663 and 50869. As seen in the plot below the assembly lines up with the reference quite well. The reason it is split into two lines is due to the circularity of the prokaryotic organism, where the reference genome and the assembled genome simply starts at different points on the genome, and therefore one line ends at the same position as the next line starts.
-![Assembly MUMmer](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/DNA_Assembly/DNAQA.png)
+![Assembly MUMmer](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/DNAQA.png)
 
 ## Annotation
 ### Method
@@ -27,7 +27,7 @@ Running time: Blast: 5min
 
 ### Evaluation
 From the blast output we see that out genome has 99% identity with the reference genome (Identities = 1448812/1448971 (99%)). When the reference and our genome are input to ACT, as seen in the figure below, there are several big blocks of genes that appear to be moved half way across the genome. This is most likely due to the circularity of the genome, just as for the MUMmerplot. Otherwise, the genes seem to be lines up very well with the reference genome, apart from a few genes.
-![Synteny plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Comparison/act.png)
+![Synteny plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/act.png)
 
 ## RNA Preprocessing
 ### Method
@@ -43,6 +43,8 @@ Running time: FastQC pre-trim: 40min, Trimmomatic: 1h10min, FastQC post-trim: 40
 
 ### Evaluation
 Trimmomatic outputs four files for each read,  paired and unpaired forward reads, as well as paired and unpaired reverse reads. 
+![MultiQC PreTrim](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Fig_multiQC_pretrim.png)
+![MultiQC PostTrim](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Fig_multiQC_posttrim.png)
 
 ## Differential Expression Analysis
 ### Method
