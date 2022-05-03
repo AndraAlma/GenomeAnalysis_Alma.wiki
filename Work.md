@@ -4,10 +4,12 @@ Welcome to the GenomeAnalysis_Alma wiki!
 ### Method
 The assembly of PacBio reads was done with Canu which corrects, trims (preprocesses) and assembles the reads. The version used was 2.0 to avoid having to run 4 cores. The runfile for this can be found [here.](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/DNA_Assembly/run_assembly.sh) Here is is specified that the genome length is around 2.4 Mbp, which can be seen in Table 1 of the reference article, and that the reads are generated with PacBio. Additionally, the options -p and -d were used to specify the prefix of assembly files and specify the directory to put these in.
 Assembly quality check was carried out with MUMmer as per [this](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/DNA_Assembly/run_assemblyQC.sh) run file. MUMmer aligns the assembled genome to a chosen reference, and then MUMmerplot visualizes this to see how the found contigs line up to the reference. Ideally this will reveal one straight line, indicating one contig perfectly lined up with the reference genome. The quality assessment was run with options -mum, to compute matches that are unique in both reference and query sequences, -b to compute both forward and reverse matches.
+
 Running time: Canu: 2h40min, MUMmer: <1min
 
 ### Evaluation
-The outputs of the assembly was a .contigs.fasta file with the assembled genome. From the .report file it was seen that Canu found 2 contigs, of size 2600663 and 50869. As seen in the plot below the assembly lines up with the reference quite well. The reason it is split into two lines is due to the circularity of the prokaryotic organism, where the reference genome and the assembled genome simply starts at different points on the genome, and therefore one line ends at the same position as the next line starts.![Assembly MUMmer](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/DNA_Assembly/DNAQA.png)
+The outputs of the assembly was a .contigs.fasta file with the assembled genome. From the .report file it was seen that Canu found 2 contigs, of size 2600663 and 50869. As seen in the plot below the assembly lines up with the reference quite well. The reason it is split into two lines is due to the circularity of the prokaryotic organism, where the reference genome and the assembled genome simply starts at different points on the genome, and therefore one line ends at the same position as the next line starts.![Assembly MUMmer]
+(https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/DNA_Assembly/DNAQA.png)
 
 ## Annotation
 ### Method
