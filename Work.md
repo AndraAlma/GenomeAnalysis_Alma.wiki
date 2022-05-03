@@ -17,9 +17,9 @@ The main outputs of this is the .txt file with a summary, and a .gff file specif
 
 ## Synteny Comparison
 ### Method
-For the synteny comparison, Our assembled genome was compared to a reference genome of a closely related species using blast. This result was then input to Artemis ACT for a visualization. 
+For the synteny comparison, our assembled genome was compared to a reference genome of a closely related species using blastn, for nucleotide comparison. The option -outfmt 6 was used to get a tabular output. The closely related species in this case is the reference genome of Leptospirillum Ferriphilum. This result was then input to Artemis ACT for a visualization using an interactive session. 
 ### Evaluation
-As seen in the figure below, there are several big blocks of genes that appear to be moved half way across the genome. This is most likely due to the circularity of the genome, just as for the MUMmerplot.
+From the blast output we see that out genome has 99% identity with the reference genome (Identities = 1448812/1448971 (99%)). When the reference and our genome are input to ACT, as seen in the figure below, there are several big blocks of genes that appear to be moved half way across the genome. This is most likely due to the circularity of the genome, just as for the MUMmerplot. Otherwise, the genes seem to be lines up very well with the reference genome, apart from a few genes.
 ![Synteny plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Comparison/act.png)
 ## Differential Expression Analysis
 ### Method
