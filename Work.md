@@ -11,9 +11,9 @@ The outputs of the assembly was a .contigs.fasta file with the assembled genome.
 
 ## Annotation
 ### Method
-The annotation was run with Prokka. It used Prodigal to annotate the genome. 
+The annotation was run with Prokka. The program uses Prodigal to find any ORFs and searching for protein homologs to annotate the assembly. The option -prefix was used to name the outfiles. 
 ### Evaluation
-From the .txt output file we see that Prokka has annotated 2653 CDS. In the original article 2541 genes were found, so as this value is relatively close it seems reasonable and the analysis will be carried on with this annotation.
+The main outputs of this is the .txt file with a summary, and a .gff file specifying all of the actual features found during annotation. From the .txt output file we see that Prokka has annotated 2653 CDS..In the original article 2541 genes were found, so as this value is relatively close it seems reasonable and the analysis will be carried on with this annotation. Using grep and wc in the command line, it was found that there were 1388 hypothetical proteins out of these. This can explain the difference from the article’s findings. 
 
 ## Synteny Comparison
 ### Method
