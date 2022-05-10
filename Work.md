@@ -45,10 +45,15 @@ Running time: FastQC pre-trim: 40min, Trimmomatic: 1h10min, FastQC post-trim: 40
 Trimmomatic outputs four files for each read,  paired and unpaired forward reads, as well as paired and unpaired reverse reads. As can be seen from the below summary, the untrimmed RNA reads seem to be okay looking at the basic statistics, per sequence quality, per base N quality and sequence length distribution. After trimming, per base sequence quality, and adapter content have improved, whereas the sequence length distribution has been marked yellow.
 
 Looking into the categories that have not reached okay values:
+
 Per tile sequence quality - The reads that are marked red are all of the unpaired ones, although we do not map these during the BWA run, so this is okay.
+
 Per base sequence content - This can be due to some bias, or overrepresentation of some sequences
+
 Per sequence GC content - There is a general peak at 55-60% GC content, although some sequences are deviating more or less from this, most of the red-marked reads (8 out of 11) are the unpaired reads, and therefore I will move forward with these reads anyways. The jagged peaks might be from contaminations in the samples.
+
 Sequence length distribution - These are all yellow as the reads are not the same length, this is okay as it would be unreasonable to assume they are all equal in length.
+
 Sequence duplication - These levels are probably doe to some PCR bias prior to the Illumina sequencing.
 
 ![MultiQC PreTrim](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Fig_multiQC_pretrim.png)
