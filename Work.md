@@ -37,12 +37,20 @@ TRAILING:20
 SLIDINGWINDOW:1:3
 MINLEN:40
 MAXINFO:40:0.5
-The quality check for the RNA reads was carried out using FastQC, and this was done both before and after the trimming of the reads. FastQC checks many quality values and basic statistics. The options used were -o to specify directory of output files, --noextract to not extract the zip files (for storage saving) and -f fastq to specify fastq/illumine format input. In addition to this, MultiQC was used on the output files from FastQC to create a quick overview of all files at once. 
+The quality check for the RNA reads was carried out using FastQC, and this was done both before and after the trimming of the reads. FastQC checks many quality values and basic statistics. The options used were -o to specify directory of output files, --noextract to not extract the zip files (for storage saving) and -f fastq to specify fastq/illumina format input. In addition to this, MultiQC was used on the output files from FastQC to create a quick overview of all files at once. 
 
 Running time: FastQC pre-trim: 40min, Trimmomatic: 1h10min, FastQC post-trim: 40min
 
 ### Evaluation
-Trimmomatic outputs four files for each read,  paired and unpaired forward reads, as well as paired and unpaired reverse reads. 
+Trimmomatic outputs four files for each read,  paired and unpaired forward reads, as well as paired and unpaired reverse reads. As can be seen from the below summary, the untrimmed RNA reads seem to be okay looking at the basic statistics, per sequence quality, per base N quality and sequence length distribution. After trimming, per base sequence quality, and adapter content have improved, whereas the sequence length distribution has been marked yellow.
+
+Looking into the categories that have not reached okay values:
+Per tile sequence quality - The reads that are marked red are all of the unpaired ones, although we do not map these during the BWA run, so this is okay.
+Per base sequence content - This can be due to some bias, or overrepresentation of some sequences
+Per sequence GC content - There is a general peak at 55-60% GC content, although some sequences are deviating more or less from this, most of the red-marked reads (8 out of 11) are the unpaired reads, and therefore I will move forward with these reads anyways. The jagged peaks might be from contaminations in the samples.
+Sequence length distribution - These are all yellow as the reads are not the same length, this is okay as it would be unreasonable to assume they are all equal in length.
+Sequence duplication - These levels are probably doe to some PCR bias prior to the Illumina sequencing.
+
 ![MultiQC PreTrim](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Fig_multiQC_pretrim.png)
 ![MultiQC PostTrim](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Fig_multiQC_posttrim.png)
 
