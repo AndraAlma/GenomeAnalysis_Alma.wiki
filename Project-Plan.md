@@ -1,7 +1,7 @@
 Welcome to the GenomeAnalysis_Alma wiki!
 
 ### Aim & Project Goals
-This project is based on the study Multi-omics Reveals the Lifestyle of the Acidophilic, MineralOxidizing Model Species Leptospirillum ferriphilum. The aim is to assemble and annotate the complete genome of Leptospirillum ferriphilum as well as compare the differential expression of continuous vs. batch cultures.
+This project is based on the study Multi-omics Reveals the Lifestyle of the Acidophilic, Mineral Oxidizing Model Species Leptospirillum ferriphilum. The aim is to assemble and annotate the complete genome of Leptospirillum ferriphilum as well as compare the protein expression levels of continuous vs. batch cultures.
 
 ### General workflow outline
 
@@ -39,7 +39,7 @@ See the following figure for a visualized schema of the workflow order:
 
 
 ### Data management
-All data will be stored in this GitHub repository, both figures, data files and code used, with the exception of the original raw data files that are stored on Uppmax. This is to ensure that everything is easy to find and to use the version control feature to not lose older versions due to bad file naming. The data, code and other files such as figures and instructions will be kept in separate folders. All of the file names needs to be easily readable, with a descriptive title, no blank spaces etc.
+All data will be stored in this GitHub repository, both figures, data files and code used, with the exception of the original raw data files and really big output files that are stored on Uppmax. This is to ensure that everything is easy to find and to use the version control feature to not lose older versions due to bad file naming. The data, code and other files such as figures and instructions will be kept in separate folders. All of the file names needs to be easily readable, with a descriptive title, no blank spaces etc. Therefore each code file will be named with a number representing which step it is in the analysis process as well as run_[name of step].
 
 ### Time management
 The most important step in this process is to assemble the DNA genome, as the estimated time for this step will be 11.5 hours. It will be crucial to complete this step early on. 
