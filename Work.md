@@ -70,7 +70,7 @@ Running time: BWA: 2h30min, HTSeq: 5h
 MA plot from DESeq2:
 ![MA Plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Figure_Diff_Ex.png)
 
-The top up-/ and downregulated genes:
+The top up-/ and downregulated genes (as per [this report](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Data_and_outfiles/differential_expression_analysis.html) produced by DESeq2 and ReportingTools in R.)
 Batch culture:
 
 Cation efflux system protein CusA, logFC: -5.170
@@ -79,6 +79,7 @@ Cation efflux system protein CusB, logFC: -4.190
 
 Cbb3-type cytochrome c oxidase subunit CcoN1, logFC: -4.110
 
+
 Continuous cultures:
 
 Adenylylsulfate reductase subunit alpha, logFC: 4.520
@@ -86,6 +87,9 @@ Adenylylsulfate reductase subunit alpha, logFC: 4.520
 Adenylylsulfate reductase subunit beta, logFC: 4.320
 
 Sulfite reductase [ferredoxin], logFC: 3.060
+
+From DESeq we also get a result on how many of the features were deemed up/downregulated, using a p-value of 0.05. This told us that there was 14% of the features with a logFC value of >0, and 14% with <0. As can be seen from the MA plot, there is a pretty even distrubution between which genes are up/downregulated between the two conditions. Looking at the report and the found proteins we can draw some biological conclusions of the two cultures.
+
 
 As the cation efflux system proteins CusA and CusB are  "Part of a cation efflux system that mediates resistance to copper and silver" (Uniprot), we can conclude that the batch cultures, with high stress and high levels of minerals, expressed  more of the metal resistance proteins than the continuous batches. The continuous cultures on the other hand expressed more proteins related to sulfate reduction. 
 
