@@ -1,9 +1,9 @@
 Welcome to the GenomeAnalysis_Alma wiki!
 
-## Assembly
+## 1. Assembly
 ### Method
-The assembly of PacBio reads was done with Canu which corrects, trims (preprocesses) and assembles the reads. The version used was 2.0 to avoid having to run 4 cores. The runfile for this can be found [here.](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/DNA_Assembly/run_assembly.sh) Here is is specified that the genome length is around 2.4 Mbp, which can be seen in Table 1 of the reference article, and that the reads are generated with PacBio. Additionally, the options -p and -d were used to specify the prefix of assembly files and specify the directory to put these in.
-Assembly quality check was carried out with MUMmer as per [this](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/DNA_Assembly/run_assemblyQC.sh) run file. MUMmer aligns the assembled genome to a chosen reference, and then MUMmerplot visualizes this to see how the found contigs line up to the reference. Ideally this will reveal one straight line, indicating one contig perfectly lined up with the reference genome. The quality assessment was run with options -mum, to compute matches that are unique in both reference and query sequences, -b to compute both forward and reverse matches.
+The assembly of PacBio reads was done with Canu which corrects, trims (preprocesses) and assembles the reads. The version used was 2.0 to avoid having to run 4 cores. The runfile for this can be found [here.](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Code/DNA_Assembly/01_run_assembly.sh) Here is is specified that the genome length is around 2.4 Mbp, which can be seen in Table 1 of the reference article, and that the reads are generated with PacBio. Additionally, the options -p and -d were used to specify the prefix of assembly files and specify the directory to put these in.
+Assembly quality check was carried out with MUMmer as per [this](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Code/DNA_Assembly/02_run_assemblyQC.sh) run file. MUMmer aligns the assembled genome to a chosen reference, and then MUMmerplot visualizes this to see how the found contigs line up to the reference. Ideally this will reveal one straight line, indicating one contig perfectly lined up with the reference genome. The quality assessment was run with options -mum, to compute matches that are unique in both reference and query sequences, -b to compute both forward and reverse matches.
 
 Running time: Canu: 2h40min, MUMmer: <1min
 
@@ -15,7 +15,7 @@ The outputs of the assembly was a .contigs.fasta file with the assembled genome.
 ### Method
 The annotation was run with Prokka. The program uses Prodigal to find any ORFs and searching for protein homologs to annotate the assembly. The option -prefix was used to name the outfiles. 
 ### Evaluation
-The main outputs of this is the .txt file with a summary, and a .gff file specifying all of the actual features found during annotation. From the .txt output file we see that Prokka has annotated 2653 CDS..In the original article 2541 genes were found, so as this value is relatively close it seems reasonable and the analysis will be carried on with this annotation. Using grep and wc in the command line, it was found that there were 1388 hypothetical proteins out of these. This can explain the difference from the article’s findings. 
+The main outputs of this is the .txt file with a summary, and a .gff file specifying all of the actual features found during annotation. From the .txt output file we see that Prokka has annotated 2653 CDS.In the original article 2541 genes were found, so as this value is relatively close it seems reasonable and the analysis will be carried on with this annotation. Using grep and wc in the command line, it was found that there were 1388 hypothetical proteins out of these. This can explain the difference from the article’s findings. 
 
 Running time: Prokka: <5min
 
@@ -72,13 +72,19 @@ MA plot from DESeq2:
 
 The top up-/ and downregulated genes:
 Batch culture:
+
 Cation efflux system protein CusA, logFC: -5.170
+
 Cation efflux system protein CusB, logFC: -4.190
+
 Cbb3-type cytochrome c oxidase subunit CcoN1, logFC: -4.110
 
 Continuous cultures:
+
 Adenylylsulfate reductase subunit alpha, logFC: 4.520
+
 Adenylylsulfate reductase subunit beta, logFC: 4.320
+
 Sulfite reductase [ferredoxin], logFC: 3.060
 
 As the cation efflux system proteins CusA and CusB are  "Part of a cation efflux system that mediates resistance to copper and silver" (Uniprot), we can conclude that the batch cultures, with high stress and high levels of minerals, expressed  more of the metal resistance proteins than the continuous batches. The continuous cultures on the other hand expressed more proteins related to sulfate reduction. 
