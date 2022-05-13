@@ -94,3 +94,12 @@ From DESeq we also get a result on how many of the features were deemed up/downr
 As the cation efflux system proteins CusA and CusB are  "Part of a cation efflux system that mediates resistance to copper and silver" (Uniprot), we can conclude that the batch cultures, with high stress and high levels of minerals, expressed  more of the metal resistance proteins than the continuous batches. The continuous cultures on the other hand expressed more proteins related to sulfate reduction. 
 
 
+## 6. Conclusions
+To summarize the work, we have assembled the L. ferriphilum genome De Novo, and used transcriptomics to analyze the differential expression between batch and continuous cultures. The de novo assembly lines up well with the reference strain both looking at the read positions and the synteny, we can therefore conclude that this is a successful assembly. From our transcriptomic analysis we find roughly the same amount of features as the article found, and we can also see similar trends from the differential expression analysis. The biggest log fold change features from each culture was checked against known protein functions in UniProt to analyze the findings. 
+
+In the bioleaching batch culture, under a lot of stress and high levels of metals, expressed a higher amount of the CusA and CusB proteins that play roles in the metal resistance against copper and silver. Just as the article concluded, the CusABCF system " is thought to reflect
+selective pressure by the presence of heavy metals"(Christel et al. 2017) which is exactly what has been achieved in the batch cultures.
+
+Additionally, the batch culture expressed more of the cytochrome c oxidase subunit, which functions as a proton pump, electron transfer and oxygen reduction.
+
+The continuous culture on the other hand expressed more of the proteins catalyzing sulfide oxidation in ferrous iron.
