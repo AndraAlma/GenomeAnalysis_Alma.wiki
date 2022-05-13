@@ -11,7 +11,7 @@ Running time: Canu: 2h40min, MUMmer: <1min
 The outputs of the assembly was a .contigs.fasta file with the assembled genome. From the .report file it was seen that Canu found 2 contigs, of size 2600663 and 50869. As seen in the plot below the assembly lines up with the reference quite well. The reason it is split into two lines is due to the circularity of the prokaryotic organism, where the reference genome and the assembled genome simply starts at different points on the genome, and therefore one line ends at the same position as the next line starts.
 ![Assembly MUMmer](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/DNAQA.png)
 
-## Annotation
+## 2. Annotation
 ### Method
 The annotation was run with Prokka. The program uses Prodigal to find any ORFs and searching for protein homologs to annotate the assembly. The option -prefix was used to name the outfiles. 
 ### Evaluation
@@ -19,7 +19,7 @@ The main outputs of this is the .txt file with a summary, and a .gff file specif
 
 Running time: Prokka: <5min
 
-## Synteny Comparison
+## 3. Synteny Comparison
 ### Method
 For the synteny comparison, our assembled genome was compared to a reference genome of a closely related species using blastn, for nucleotide comparison. The option -outfmt 6 was used to get a tabular output. The closely related species in this case is the reference genome of Leptospirillum Ferriphilum. This result was then input to Artemis ACT for a visualization using an interactive session. 
 
@@ -29,7 +29,7 @@ Running time: Blast: 5min
 From the blast output we see that out genome has 99% identity with the reference genome (Identities = 1448812/1448971 (99%)). When the reference and our genome are input to ACT, as seen in the figure below, there are several big blocks of genes that appear to be moved half way across the genome. This is most likely due to the circularity of the genome, just as for the MUMmerplot. Otherwise, the genes seem to be lines up very well with the reference genome, apart from a few genes.
 ![Synteny plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/act.png)
 
-## RNA Preprocessing
+## 4. RNA Preprocessing
 ### Method
 The RNA reads for transcriptomic analysis was obtained by paired-end Illumina sequencing. The trimming of adapters was carried out using Trimmomatic. The options used were -PE, for paired-end reads, -phred33 for the quality scoring, -basein for the input files and -baseout for the output file naming and location. Additionally the ILLUMINACLIP parameter was used to specify that it is Illumina adapters we want to trim away. LEADING, TRAILING, SLIDINGWINDOW, MINLEN and MAXINFO was set as follows, which is the same parameters used in the reference article:
 LEADING:20
@@ -59,7 +59,7 @@ Sequence duplication - These levels are probably doe to some PCR bias prior to t
 ![MultiQC PreTrim](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Fig_multiQC_pretrim.png)
 ![MultiQC PostTrim](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Fig_multiQC_posttrim.png)
 
-## Differential Expression Analysis
+## 5. Differential Expression Analysis
 ### Method
 To map the RNA reads to the assembled genome, BWA was used. It maps the sequences to the reference. Firstly, bwa index was used to index the assembled genome, then the bwa mem algorithm was applied to each of the paired RNA reads to align them to the reference. This was then piped to samtools sort, to sort the alignments and output to .bam files for storage saving. 
 Before running HTSeq, the sorted bam files were indexed. They were then input to HTSeq count. This was run with the options -f bam, for the input files being in BAM format, -r pos for the input being sorted by position, -t CDS as we are searching for coding sequences, -i locus_tag to identify the counted genes, and -s no to consider reads to be overlapping with feature no matter which strand it is mapped to. The inputs to this was all the indexed, sorted BAM files as well as the gff file from the Prokka annotation. DESeq2 was then run on this count file though an R script.
