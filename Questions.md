@@ -118,14 +118,26 @@ The alignment score is a sum of the scores assigned for a matched pair, and the 
 **What percentage of your reads map back to your contigs? Why do you think that is?**
 
 Just counting the alignments in the bam files, we get that: samtools flagstat ERR2036630.sorted.bam
-o	29: Raw: 43107186, mapped: 42928053, 99,58%
-o	30: Raw: 43416760, mapped: 43258096, 99,63%
-o	31: Raw: 30901670, mapped: 21482013, 69,52%
-o	32: Raw: 31052296, mapped: 22234621, 71,60%
-o	33: Raw: 44261566, mapped: 44159150, 99,77%
+
+29: Raw: 43107186, mapped: 42928053, 99,58%
+
+30: Raw: 43416760, mapped: 43258096, 99,63%
+
+31: Raw: 30901670, mapped: 21482013, 69,52%
+
+32: Raw: 31052296, mapped: 22234621, 71,60%
+
+33: Raw: 44261566, mapped: 44159150, 99,77%
 
 **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
 
 If the mRNA doesn’t map this could be due to either contamination, that the sequences simply aren’t the same or for example chimeric reads where several exons have fused to the extent where they don’t match the reference genome. For eukaryotes we also have to consider, for example, alternative splicing where the mRNA might not cover the whole gene. 
 
+# Expression Analysis
+**If your expression results differ from those in the published article, why could it be?**
 
+They do not necessarily differ, but as they have identified more proteins than my analysis, my conclusions are not as extensive. My findings regarding metal resistance proteins are the same as in the article, with the CusAB being highly expressed in bioleaching cultures.  Additionally, in the top 5 highest log fold change proteins in bioleaching cultures, I found two proteins regarding flagellar biosynthesis and site-determination, which corresponds to the article’s findings that these proteins were enhanced in the batch cultures.
+
+**Do you need a normalization step? What would you normalize against? Does DESeq do it?**
+
+Yes we do, we need to normalize against for example read length as this can skew the analysis if many reads have mapped to the same feature due to its length. DESeq does this for us.
