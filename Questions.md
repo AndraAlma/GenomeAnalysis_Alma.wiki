@@ -64,3 +64,68 @@ The correction step can create a consensus to replace/correct some low quality s
 **Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
 
 No, not apart from the header
+
+# QA
+**What do measures like N50, N90, etc. mean?**
+
+N50 tells us the shortest contig length at 50% of the genome length, N90 is the same measure but at 90% of the total genome length. The N50 is then basically the median of the contig lengths assuming the contigs cover the whole genome.
+
+**How can they help you evaluate the quality of your assembly?**
+
+A high N50 score shows that we have longer, higher quality contigs covering more of the genome than if we have many many small fragments . 
+
+**Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)**
+
+I would say the total size of the contigs, to see how well that add up to the total genome size. Even if we have a high N50 and good coverage, it doesn’t matter if we’ve only assembled a half genome.
+
+# Annotation
+**What types of features are detected by the software? Which ones are more reliable a priori?**
+
+CDS, tRNA, rRNA, tmRNA and miscellaneous. The most reliable ones would be the tRNA and rRNA that are very conserved.
+
+**How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
+
+CDS: 2653 present, tRNA: 51 present, rRNA: 6 present, misc_feature: 1 present, tmRNA: 1 present
+Author found: CDS: 2486, tRNA: 48, rRNA: 6 , misc_feature/CRISPR: 1 present, tmRNA: 1 
+That means our results differ by 167 CDS & 3 tRNA
+
+**Why is it more difficult to do the functional annotation in eukaryotic genomes?**
+
+Eukaryotic genomes have both introns and alternative splicing which complicate protein prediction, and they have no upstream regulation that is conserved.
+
+**How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?**
+
+1388 hypothetical proteins. This is because Prokka hasn’t found any match for these proteins and cannot annotate them in a better way even though they are identified as possible proteins by the algorithm. Something that could improve this might be to provide a reference genome with similar annotations.
+
+**How can you evaluate the quality of the obtained functional annotation?**
+
+We can look at similar genomes and compare, if any similarly annotated genomes have known functions we can compare and see how well the functional annotation matches.
+
+# Homology Search
+**How relevant is the output format that you choose?**
+
+In this case we need it to be in a crunch format for the ACT synteny comparison to work.
+
+**How do the resulting hits vary when you change the minimum e-value?**
+
+**How is the alignment score calculated?**
+
+The alignment score is a sum of the scores assigned for a matched pair, and the scores for all gaps in the alignment.
+
+**How important is the number of threads when you blast against a database, or against a particular sequence?**
+
+# Mapping
+**What percentage of your reads map back to your contigs? Why do you think that is?**
+
+Just counting the alignments in the bam files, we get that: samtools flagstat ERR2036630.sorted.bam
+o	29: Raw: 43107186, mapped: 42928053, 99,58%
+o	30: Raw: 43416760, mapped: 43258096, 99,63%
+o	31: Raw: 30901670, mapped: 21482013, 69,52%
+o	32: Raw: 31052296, mapped: 22234621, 71,60%
+o	33: Raw: 44261566, mapped: 44159150, 99,77%
+
+**What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
+
+If the mRNA doesn’t map this could be due to either contamination, that the sequences simply aren’t the same or for example chimeric reads where several exons have fused to the extent where they don’t match the reference genome. For eukaryotes we also have to consider, for example, alternative splicing where the mRNA might not cover the whole gene. 
+
+
