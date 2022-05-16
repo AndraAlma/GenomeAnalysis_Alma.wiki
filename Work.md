@@ -4,20 +4,23 @@ Welcome to the GenomeAnalysis_Alma wiki!
 ### Method
 The assembly of PacBio reads was done with Canu which corrects, trims (preprocesses) and assembles the reads. The version used was 2.0 to avoid having to run 4 cores. The runfile for this can be found [here.](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Code/DNA_Assembly/01_run_assembly.sh) Here is is specified that the genome length is around 2.4 Mbp, which can be seen in Table 1 of the reference article, and that the reads are generated with PacBio. Additionally, the options -p and -d were used to specify the prefix of assembly files and specify the directory to put these in.
 Assembly quality check was carried out with MUMmer as per [this](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Code/DNA_Assembly/02_run_assemblyQC.sh) run file. MUMmer aligns the assembled genome to a chosen reference, and then MUMmerplot visualizes this to see how the found contigs line up to the reference. Ideally this will reveal one straight line, indicating one contig perfectly lined up with the reference genome. The quality assessment was run with options -mum, to compute matches that are unique in both reference and query sequences, -b to compute both forward and reverse matches.
+Additionally, Quast was run to get more numerical statistics compared to the reference genome.
 
-Running time: Canu: 2h40min, MUMmer: <1min
+Running time: Canu: 2h40min, MUMmer: <1min, Quast <1min
 
 ### Evaluation
 The outputs of the assembly was a .contigs.fasta file with the assembled genome. From the .report file it was seen that Canu found 2 contigs, of size 2600663 and 50869. As seen in the plot below the assembly lines up with the reference quite well. The reason it is split into two lines is due to the circularity of the prokaryotic organism, where the reference genome and the assembled genome simply starts at different points on the genome, and therefore one line ends at the same position as the next line starts.
 ![Assembly MUMmer](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/DNAQA.png)
+From the [Quast report](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Data_and_outfiles/report_quast.pdf) we can see that, for example, there is only a 0.09% difference in GC content between my assembly and the reference, and the N50/NG50/N75 is all equal to the length of the longest contig.
 
 ## 2. Annotation
 ### Method
 The annotation was run with Prokka. The program uses Prodigal to find any ORFs and searching for protein homologs to annotate the assembly. The option -prefix was used to name the outfiles. 
 ### Evaluation
 The main outputs of this is the .txt file with a summary, and a .gff file specifying all of the actual features found during annotation. From the .txt output file we see that Prokka has annotated 2653 CDS.In the original article 2541 genes were found, so as this value is relatively close it seems reasonable and the analysis will be carried on with this annotation. Using grep and wc in the command line, it was found that there were 1388 hypothetical proteins out of these. This can explain the difference from the article’s findings. 
+Additionally, eggNOGmapper was ran online to get additional information from the Prokka outfile. This generated a .csv outfile, where we see both the name of the protein, a desciption as well as other information about the gene along with a COG (clusters of orthologous groups) category describing the different functions of the genes.
 
-Running time: Prokka: <5min
+Running time: Prokka: <5min, eggNOG mapper: ~10 min
 
 ## 3. Synteny Comparison
 ### Method
@@ -26,7 +29,7 @@ For the synteny comparison, our assembled genome was compared to a reference gen
 Running time: Blast: 5min
 
 ### Evaluation
-From the blast output we see that out genome has 99% identity with the reference genome (Identities = 1448812/1448971 (99%)). When the reference and our genome are input to ACT, as seen in the figure below, there are several big blocks of genes that appear to be moved half way across the genome. This is most likely due to the circularity of the genome, just as for the MUMmerplot. Otherwise, the genes seem to be lines up very well with the reference genome, apart from a few genes.
+From the blast output we see that out genome has 99% identity with the reference genome (Identities = 1448812/1448971 (99%)). When the reference and our genome are input to ACT, as seen in the figure below, there are several big blocks of genes that appear to be moved half way across the genome. This is most likely due to the circularity of the genome, just as for the MUMmerplot. Otherwise, the genes seem to be lined up very well with the reference genome, apart from a few genes shown in blue, where the collinearity is disrupted.
 ![Synteny plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/act.png)
 
 ## 4. RNA Preprocessing
