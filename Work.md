@@ -71,22 +71,26 @@ MA plot from DESeq2:
 ![MA Plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Figure_Diff_Ex.png)
 
 The top up-/ and downregulated genes (as per [this report](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Data_and_outfiles/differential_expression_analysis.html) produced by DESeq2 and ReportingTools in R.)
-Batch culture:
 
-Cation efflux system protein CusA, logFC: -5.170
+**Batch culture:**
 
-Cation efflux system protein CusB, logFC: -4.190
+| Protein  | logFC |
+| ------------- | ------------- |
+| Cation efflux system protein CusA  | -5.170  |
+| Cation efflux system protein CusB  | -4.190  |
+| Cbb3-type cytochrome c oxidase subunit CcoN1  | -4.110  |
+| Flagellum site-determining protein YlxH  | -4.020  |
+| Flagellar biosynthesis protein FlhF  | -3.670  |
 
-Cbb3-type cytochrome c oxidase subunit CcoN1, logFC: -4.110
 
+**Continuous cultures:**
 
-Continuous cultures:
+| Protein  | logFC |
+| ------------- | ------------- |
+| Adenylylsulfate reductase subunit alpha  | 4.520  |
+| Adenylylsulfate reductase subunit beta  | 4.320  |
+| Sulfite reductase [ferredoxin]  | 3.060  |
 
-Adenylylsulfate reductase subunit alpha, logFC: 4.520
-
-Adenylylsulfate reductase subunit beta, logFC: 4.320
-
-Sulfite reductase [ferredoxin], logFC: 3.060
 
 From DESeq we also get a result on how many of the features were deemed up/downregulated, using a p-value of 0.05. This told us that there was 14% of the features with a logFC value of >0, and 14% with <0. As can be seen from the MA plot, there is a pretty even distrubution between which genes are up/downregulated between the two conditions. Looking at the report and the found proteins we can draw some biological conclusions of the two cultures.
 
@@ -98,8 +102,6 @@ As the cation efflux system proteins CusA and CusB are  "Part of a cation efflux
 To summarize the work, we have assembled the L. ferriphilum genome De Novo, and used transcriptomics to analyze the differential expression between batch and continuous cultures. The de novo assembly lines up well with the reference strain both looking at the read positions and the synteny, we can therefore conclude that this is a successful assembly. From our transcriptomic analysis we find roughly the same amount of features as the article found, and we can also see similar trends from the differential expression analysis. The biggest log fold change features from each culture was checked against known protein functions in UniProt to analyze the findings. 
 
 In the bioleaching batch culture, under a lot of stress and high levels of metals (calcopyrite CuFeS2), expressed a higher amount of the CusA and CusB proteins that play roles in the metal resistance against copper and silver. Just as the article concluded, the CusABCF system " is thought to reflect
-selective pressure by the presence of heavy metals"(Christel et al. 2017) which is exactly what has been achieved in the batch cultures.
-
-Additionally, the batch culture expressed more of the cytochrome c oxidase subunit, which functions as a proton pump, electron transfer and oxygen reduction.
+selective pressure by the presence of heavy metals"(Christel et al. 2017) which is exactly what has been achieved in the batch cultures. Additionally, the batch cultures showed higher expression of flagellar proteins, which is in line with the article's results.
 
 The continuous culture on the other hand expressed more of the proteins catalyzing sulfide oxidation in ferrous iron, which was the substrate for these continuous cultures.
