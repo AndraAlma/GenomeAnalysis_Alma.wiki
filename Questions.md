@@ -78,6 +78,15 @@ A high N50 score shows that we have longer, higher quality contigs covering more
 
 I would say the total size of the contigs, to see how well that add up to the total genome size. Even if we have a high N50 and good coverage, it doesn’t matter if we’ve only assembled a half genome.
 
+**How does your assembly compare with the reference assembly? What can have caused the differences?**
+
+My assembly is very similar to the reference assembly, the GC content only differs by 0.09%, with a genome fraction of 97,57% covering almost the whole reference assembly. Any differences in the plots can be explained by a different starting point in the genomes.
+
+**Why do you think your assembly is better/worse than the public one**
+
+Probably worse, the public one might have other settings that are more well-tried.
+
+
 # Annotation
 **What types of features are detected by the software? Which ones are more reliable a priori?**
 
@@ -114,6 +123,9 @@ The alignment score is a sum of the scores assigned for a matched pair, and the 
 
 **How important is the number of threads when you blast against a database, or against a particular sequence?**
 
+For a particular sequence, it might matter less, but for blasting against a whole database one might want to use more threads to decrease running time.
+
+
 # Mapping
 **What percentage of your reads map back to your contigs? Why do you think that is?**
 
@@ -128,6 +140,34 @@ Just counting the alignments in the bam files, we get that: samtools flagstat ER
 32: Raw: 31052296, mapped: 22234621, 71,60%
 
 33: Raw: 44261566, mapped: 44159150, 99,77%
+
+**What percentage of reads map to genes?**
+
+This is calculated by 1-(not aligned or too log quality/total reads), the numbers are gotten from samtools flagstats as above and from the mapped read counts text file.
+
+29: 1-((127990+22481089+111322)/43107186)= 1-0.5270676=47,29%
+
+30:,70%
+
+31: 66,75%
+
+32: 51,77%
+
+33: 46,92%
+
+**How many reads do not map to genes? What does that mean?**
+
+This was calculated as reads that didn’t map or too low quality/total reads that mapped
+
+29:52,93%
+
+30: 55,50%
+
+31: 47,82%
+
+32: 67,35%
+
+33: 53,21%
 
 **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
 
