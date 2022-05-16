@@ -173,6 +173,23 @@ This was calculated as reads that didn’t map or too low quality/total reads th
 
 If the mRNA doesn’t map this could be due to either contamination, that the sequences simply aren’t the same or for example chimeric reads where several exons have fused to the extent where they don’t match the reference genome. For eukaryotes we also have to consider, for example, alternative splicing where the mRNA might not cover the whole gene. 
 
+# Read Counting
+**What is the distribution of the counts per gene?**
+
+This varies a lot, both between the different genes but also between the different cultures. We have some where all the  counts are really low, and some where one culture expresses >10 times more than the other. 
+
+For example:
+
+|Cont. |Cont.|Batch|Batch|Cont.|
+|-----|-----|-----|-----|-----|
+|0|0|3|0|0|
+|18727|11546|139263|107503|16246|
+
+**Are most genes expressed? How many counts would indicate that a gene is expressed?**
+
+Yes, most genes are expressed. Looking at the count file, there are only a couple at the top and bottom that have no counts. How many counts depends on what the gene and the biological interpretations?
+
+
 # Expression Analysis
 **If your expression results differ from those in the published article, why could it be?**
 
