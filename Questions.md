@@ -147,7 +147,7 @@ This is calculated by 1-(not aligned or too log quality/total reads), the number
 
 29: 1-((127990+22481089+111322)/43107186)= 1-0.5270676=47,29%
 
-30:,70%
+30:44,70%
 
 31: 66,75%
 
