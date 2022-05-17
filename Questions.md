@@ -17,12 +17,12 @@ Sequence duplications can cause some skewed results so it’s important to keep 
 
 **How many reads have been discarded after trimming?**
 
-The papers had: 88.78% both surviving, 86.18%, 75.17%, 57.25%, 88.88%. 
+The samples had: 88.78% both surviving, 86.18%, 75.17%, 57.25%, 88.88%. 
 Dropped: 54860(0.22%), 295365(1.09%), 86463(0.42%), 55422(0.22%), 40693(0.17%)
 
 **How can this affect your future analyses and results?**
 
-As very little data was dropped, less than 1 percent in most the samples, this should not affect the further analysis to any greater extent.
+As very little data was dropped, less than 1 percent in most the samples, this should not affect the further analysis to any greater extent. We still have a lot of data to work with and the data that was dropped was most likely adapters or low quality data, so the data is now of greater quality.
 
 **How is the quality of your data after trimming?**
 
@@ -43,7 +43,7 @@ The intermediate steps are the correction and trimming of reads
 
 **How many contigs do you expect? How many do you obtain?**
 
-The ideal is getting one single contig covering the whole genome, although I obtained 2 which is due to the starting point of the circular genome being in a different point than the actual genome
+The ideal is getting one single contig covering the whole genome, although I obtained two. One of these seem to be unaligned according to the Quast report, so this could be some form of contaminant.
 
 **What is the difference between a ‘contig’ and a ‘unitig’?**
 
@@ -110,6 +110,10 @@ Eukaryotic genomes have both introns and alternative splicing which complicate p
 
 We can look at similar genomes and compare, if any similarly annotated genomes have known functions we can compare and see how well the functional annotation matches.
 
+**Extra analysis: How comparable are the results obtained from two different structural annotation softwares?**
+
+I have annotated with Prokka and EggNOGmapper. As EggNOGmapper was run on the results from Prokka the amount of CDS found do not differ, although there is a big difference in how much information is found. With prokka we recieve a file based on the locus tag, and then it tells us the predicted protein product with it's name. EggNOGmapper on the other hand takes this information and gives us more information about the actual proteins. Here we see both the COG category, telling us a general functionality, a description, the preferred name of the protein, the COG "code" and some more values/categories specific for the groupings. Therefore, I will conclude that the information from Prokka might be sufficient to get the basic information and find candidate genes for further investigation, whereas eggNOGmapper gives us more information that's good if we want to find specific functions in the organisms.
+
 # Homology Search
 **How relevant is the output format that you choose?**
 
@@ -173,6 +177,15 @@ This was calculated as reads that didn’t map or too low quality/total reads th
 
 If the mRNA doesn’t map this could be due to either contamination, that the sequences simply aren’t the same or for example chimeric reads where several exons have fused to the extent where they don’t match the reference genome. For eukaryotes we also have to consider, for example, alternative splicing where the mRNA might not cover the whole gene. 
 
+**How does that relate to the type of sequencing data you are mapping? What do you interpret from your read coverage differences across the genome?**
+
+What we can say about this is that is varies between the two cultures. We can see clear differences in how many reads mapped back to contigs, with the continuous cultures having over 99%, and the batch cultures having ~70%. We can also see that more of the batch cultures mapped back to genes than in the continuous cultures. This shows a difference in coverage, that more of the batch cultures mapped back to genes, and we can conclude that the bioleaching cultures expressed more of the proteins than the continuous cultures.
+
+
+**Do you see big differences between replicates?**
+
+No, the replicates within each culture follows similar trends. 
+
 # Read Counting
 **What is the distribution of the counts per gene?**
 
@@ -194,6 +207,14 @@ Yes, most genes are expressed. Looking at the count file, there are only a coupl
 **If your expression results differ from those in the published article, why could it be?**
 
 They do not necessarily differ, but as they have identified more proteins than my analysis, my conclusions are not as extensive. My findings regarding metal resistance proteins are the same as in the article, with the CusAB being highly expressed in bioleaching cultures.  Additionally, in the top 5 highest log fold change proteins in bioleaching cultures, I found two proteins regarding flagellar biosynthesis and site-determination, which corresponds to the article’s findings that these proteins were enhanced in the batch cultures.
+
+**What effect and implications has the p-value selection in the expression results?**
+
+The p-value is important as it tells us how many of our tests we accept to be false positives.
+
+**What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?**
+
+The p-value tells us the probability that the result is purely by chance, and the q-value is adjusted to also account for the false positive rate, therefore the q-value is better to use.
 
 **Do you need a normalization step? What would you normalize against? Does DESeq do it?**
 
