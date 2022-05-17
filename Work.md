@@ -11,14 +11,18 @@ Running time: Canu: 2h40min, MUMmer: <1min, Quast <1min
 ### Evaluation
 The outputs of the assembly was a .contigs.fasta file with the assembled genome. From the .report file it was seen that Canu found 2 contigs, of size 2600663 and 50869. As seen in the plot below the assembly lines up with the reference quite well. The reason it is split into two lines is due to the circularity of the prokaryotic organism, where the reference genome and the assembled genome simply starts at different points on the genome, and therefore one line ends at the same position as the next line starts.
 ![Assembly MUMmer](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/DNAQA.png)
+
 From the [Quast report](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Data_and_outfiles/report_quast.pdf) we can see that, for example, there is only a 0.09% difference in GC content between my assembly and the reference, and the N50/NG50/N75 is all equal to the length of the longest contig.
 
 ## 2. Annotation
 ### Method
 The annotation was run with Prokka. The program uses Prodigal to find any ORFs and searching for protein homologs to annotate the assembly. The option -prefix was used to name the outfiles. 
 ### Evaluation
-The main outputs of this is the .txt file with a summary, and a .gff file specifying all of the actual features found during annotation. From the .txt output file we see that Prokka has annotated 2653 CDS.In the original article 2541 genes were found, so as this value is relatively close it seems reasonable and the analysis will be carried on with this annotation. Using grep and wc in the command line, it was found that there were 1388 hypothetical proteins out of these. This can explain the difference from the article’s findings. 
-Additionally, eggNOGmapper was ran online to get additional information from the Prokka outfile. This generated a .csv outfile, where we see both the name of the protein, a desciption as well as other information about the gene along with a COG (clusters of orthologous groups) category describing the different functions of the genes.
+The main outputs of this is the .txt file with a summary, and a .gff file specifying all of the actual features found during annotation. From the .txt output file we see that Prokka has annotated 2653 CDS. In the original article 2541 genes were found, so as this value is relatively close it seems reasonable and the analysis will be carried on with this annotation. Using grep and wc in the command line, it was found that there were 1388 hypothetical proteins out of these. This can explain the difference from the article’s findings. 
+
+Prokka was also attempted with the option --proteins [reference strain] but this yielded no difference in results.
+
+Additionally, eggNOGmapper was ran online to get additional information from the Prokka outfile. This generated a .csv outfile, where we see both the name of the protein, a desciption as well as other information about the gene along with a COG (clusters of orthologous groups) category describing the different functions of the genes, see [the question answers](https://github.com/AndraAlma/GenomeAnalysis_Alma/wiki/Questions#annotation) for more on this.
 
 Running time: Prokka: <5min, eggNOG mapper: ~10 min
 
@@ -65,13 +69,16 @@ Sequence duplication - These levels are probably doe to some PCR bias prior to t
 ## 5. Differential Expression Analysis
 ### Method
 To map the RNA reads to the assembled genome, BWA was used. It maps the sequences to the reference. Firstly, bwa index was used to index the assembled genome, then the bwa mem algorithm was applied to each of the paired RNA reads to align them to the reference. This was then piped to samtools sort, to sort the alignments and output to .bam files for storage saving. 
-Before running HTSeq, the sorted bam files were indexed. They were then input to HTSeq count. This was run with the options -f bam, for the input files being in BAM format, -r pos for the input being sorted by position, -t CDS as we are searching for coding sequences, -i locus_tag to identify the counted genes, and -s no to consider reads to be overlapping with feature no matter which strand it is mapped to. The inputs to this was all the indexed, sorted BAM files as well as the gff file from the Prokka annotation. DESeq2 was then run on this count file though an R script.
+Before running HTSeq, the sorted bam files were indexed. They were then input to HTSeq count. This was run with the options -f bam, for the input files being in BAM format, -r pos for the input being sorted by position, -t CDS as we are searching for coding sequences, -i locus_tag to identify the counted genes, and -s no to consider reads to be overlapping with feature no matter which strand it is mapped to. The inputs to this was all the indexed, sorted BAM files as well as the gff file from the Prokka annotation. DESeq2 was then run on this count file though [this](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Code/Differential_Expression/09_run_DESeq.R) R script. This generated a report with all the features & their logFC values, as well as an MA plot and a PCA plot.
 
 Running time: BWA: 2h30min, HTSeq: 5h
 
 ### Evaluation
-MA plot from DESeq2:
+MA plot from DESeq2 below. From this we see that we have a pretty even distribution of significant up- and downregulated genes.
 ![MA Plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Figure_Diff_Ex.png)
+
+As can be seen from the PCA plot of the different cultures below, the two different cultures cluster together quite well.
+![PCA plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Fig_diffexp_PCA.png)
 
 The top up-/ and downregulated genes (as per [this report](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Data_and_outfiles/differential_expression_analysis.html) produced by DESeq2 and ReportingTools in R.)
 
