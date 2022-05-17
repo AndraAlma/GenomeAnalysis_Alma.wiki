@@ -208,6 +208,10 @@ Yes, most genes are expressed. Looking at the count file, there are only a coupl
 
 They do not necessarily differ, but as they have identified more proteins than my analysis, my conclusions are not as extensive. My findings regarding metal resistance proteins are the same as in the article, with the CusAB being highly expressed in bioleaching cultures.  Additionally, in the top 5 highest log fold change proteins in bioleaching cultures, I found two proteins regarding flagellar biosynthesis and site-determination, which corresponds to the article’s findings that these proteins were enhanced in the batch cultures.
 
+**How do the different samples and replicates cluster together?**
+
+The samples cluster together quite well in their condition, as can be seen in [this plot.](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Fig_diffexp_PCA.png) The replicates within each condition are also close together, as the PC2 only has an 8% variance.
+
 **What effect and implications has the p-value selection in the expression results?**
 
 The p-value is important as it tells us how many of our tests we accept to be false positives.
