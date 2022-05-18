@@ -2,29 +2,31 @@ Welcome to the GenomeAnalysis_Alma wiki!
 
 ## 1. Assembly
 ### Method
-The assembly of PacBio reads was done with Canu which corrects, trims (preprocesses) and assembles the reads. The version used was 2.0 to avoid having to run 4 cores. The runfile for this can be found [here.](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Code/DNA_Assembly/01_run_assembly.sh) Here is is specified that the genome length is around 2.4 Mbp, which can be seen in Table 1 of the reference article, and that the reads are generated with PacBio. Additionally, the options -p and -d were used to specify the prefix of assembly files and specify the directory to put these in.
+The assembly of PacBio reads was done with Canu which corrects, trims (preprocesses) and assembles the reads. The version used was 2.0 to avoid having to run 4 cores. The runfile for this can be found [here.](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Code/DNA_Assembly/01_run_assembly.sh) Here it is specified that the genome length is around 2.4 Mbp, which can be seen in Table 1 of the reference article, and that the reads are generated with PacBio. Additionally, the options -p and -d were used to specify the prefix of assembly files and specify the directory to put these in.
 Assembly quality check was carried out with MUMmer as per [this](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Code/DNA_Assembly/02_run_assemblyQC.sh) run file. MUMmer aligns the assembled genome to a chosen reference, and then MUMmerplot visualizes this to see how the found contigs line up to the reference. Ideally this will reveal one straight line, indicating one contig perfectly lined up with the reference genome. The quality assessment was run with options -mum, to compute matches that are unique in both reference and query sequences, -b to compute both forward and reverse matches.
 Additionally, Quast was run to get more numerical statistics compared to the reference genome.
 
 Running time: Canu: 2h40min, MUMmer: <1min, Quast <1min
 
 ### Evaluation
-The outputs of the assembly was a .contigs.fasta file with the assembled genome. From the .report file it was seen that Canu found 2 contigs, of size 2600663 and 50869. As seen in the plot below the assembly lines up with the reference quite well. The reason it is split into two lines is due to the circularity of the prokaryotic organism, where the reference genome and the assembled genome simply starts at different points on the genome, and therefore one line ends at the same position as the next line starts.
+The outputs of the assembly was a .contigs.fasta file with the assembled genome. From the .report file it was seen that Canu found 2 contigs, of size 2600663 and 50869. As seen in the plot below the assembly lines up with the reference quite well. The reason it is split into two lines is due to the circularity of the prokaryotic genome, where the reference genome and the assembled genome simply starts at different points on the genome, and therefore one line ends at the same position as the next line starts.
 ![Assembly MUMmer](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/DNAQA.png)
 
-From the [Quast report](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Data_and_outfiles/report_quast.pdf) we can see that, for example, there is only a 0.09% difference in GC content between my assembly and the reference, and the N50/NG50/N75 is all equal to the length of the longest contig.
+From the [Quast report](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Data_and_outfiles/report_quast.pdf) we can see that, for example, there is only a 0.09% difference in GC content between my assembly and the reference, and the N50/NG50/N75 is all equal to the length of the longest contig. Additionally we can see that the longer contig is about the same size as our estimated genome size from the article.
 
 ## 2. Annotation
 ### Method
 The annotation was run with Prokka. The program uses Prodigal to find any ORFs and searching for protein homologs to annotate the assembly. The option -prefix was used to name the outfiles. 
 ### Evaluation
-The main outputs of this is the .txt file with a summary, and a .gff file specifying all of the actual features found during annotation. From the .txt output file we see that Prokka has annotated 2653 CDS. In the original article 2541 genes were found, so as this value is relatively close it seems reasonable and the analysis will be carried on with this annotation. Using grep and wc in the command line, it was found that there were 1388 hypothetical proteins out of these. This can explain the difference from the article’s findings. 
+The main outputs of this is the .txt file with a summary, and a .gff file specifying all of the actual features found during annotation. From the .txt output file we see that Prokka has annotated 2653 CDS. In the original article 2541 genes were found, so as this value is relatively close it seems reasonable and the analysis will be carried on with this annotation. Using grep & wc -l in the command line, it was found that there were 1388 hypothetical proteins out of these. This can explain the difference from the article’s findings. 
+
+**EXTRA:**
 
 Prokka was also attempted with the option --proteins [reference strain] but this yielded no difference in results.
 
 Additionally, eggNOGmapper was ran online to get additional information from the Prokka outfile. This generated a .csv outfile, where we see both the name of the protein, a desciption as well as other information about the gene along with a COG (clusters of orthologous groups) category describing the different functions of the genes, see [the question answers](https://github.com/AndraAlma/GenomeAnalysis_Alma/wiki/Questions#annotation) for more on this.
 
-Running time: Prokka: <5min, eggNOG mapper: ~10 min
+Running time: Prokka: <5min, eggNOG mapper: ~15 min
 
 ## 3. Synteny Comparison
 ### Method
@@ -39,11 +41,17 @@ From the blast output we see that out genome has 99% identity with the reference
 ## 4. RNA Preprocessing
 ### Method
 The RNA reads for transcriptomic analysis was obtained by paired-end Illumina sequencing. The trimming of adapters was carried out using Trimmomatic. The options used were -PE, for paired-end reads, -phred33 for the quality scoring, -basein for the input files and -baseout for the output file naming and location. Additionally the ILLUMINACLIP parameter was used to specify that it is Illumina adapters we want to trim away. LEADING, TRAILING, SLIDINGWINDOW, MINLEN and MAXINFO was set as follows, which is the same parameters used in the reference article:
+
 LEADING:20
+
 TRAILING:20
+
 SLIDINGWINDOW:1:3
+
 MINLEN:40
+
 MAXINFO:40:0.5
+
 The quality check for the RNA reads was carried out using FastQC, and this was done both before and after the trimming of the reads. FastQC checks many quality values and basic statistics. The options used were -o to specify directory of output files, --noextract to not extract the zip files (for storage saving) and -f fastq to specify fastq/illumina format input. In addition to this, MultiQC was used on the output files from FastQC to create a quick overview of all files at once. 
 
 Running time: FastQC pre-trim: 40min, Trimmomatic: 1h10min, FastQC post-trim: 40min
@@ -77,7 +85,7 @@ Running time: BWA: 2h30min, HTSeq: 5h
 MA plot from DESeq2 below. From this we see that we have a pretty even distribution of significant up- and downregulated genes.
 ![MA Plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Figure_Diff_Ex.png)
 
-As can be seen from the PCA plot of the different cultures below, the two different cultures cluster together quite well.
+**EXTRA:** As can be seen from the PCA plot of the different cultures below, the two different cultures cluster together quite well.
 ![PCA plot](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Images/Fig_diffexp_PCA.png)
 
 The top up-/ and downregulated genes (as per [this report](https://github.com/AndraAlma/GenomeAnalysis_Alma/blob/main/Data_and_outfiles/differential_expression_analysis.html) produced by DESeq2 and ReportingTools in R.)
